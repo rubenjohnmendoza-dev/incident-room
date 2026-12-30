@@ -58,6 +58,7 @@ const YOU = "You";
 const defOf = (s: Scenario, id: string): StepDef => s.steps.find((x) => x.id === id)!;
 export const standing = (st: StepState): number => st.effects.filter((e) => e.undoneAt === null).length;
 export const dollars = (cents: number): string => `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0 })}`;
+export const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 const times = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`;
 
 function say(w: World, who: string, text: string, kind: TraceLine["kind"], seen = true): void {
@@ -463,7 +464,7 @@ export const costOf = (j: Judgement): number => j.costs.reduce((sum, c) => sum +
 /** Compares the final state with the rules. Nothing else in the project decides what harm is. */
 export function judge(s: Scenario, w: World): Judgement {
   const violations: Violation[] = [], costs = [...w.spending], facts: Fact[] = [];
-  const bad = (rule: Invariant, text: string, cents: number): void => { violations.push({ rule, text, cents }); };
+  const bad = (rule: Invariant, text: string, cents: number): void => { violations.push({ rule, text: capital(text), cents }); };
 
   for (const d of s.steps) {
     const st = w.steps[d.id]!, n = standing(st), value = dollars(d.amountCents);
@@ -495,7 +496,7 @@ export function judge(s: Scenario, w: World): Judgement {
     if (limit !== approved) facts.push({ text: `The limit in the system is ${limit}, but ${approved} were approved.`, ok: false });
   }
   for (const c of w.changes) facts.push({ text: `${c.text}${c.logged ? "" : ": not in the log"}`, ok: c.logged });
-  return { violations, costs, facts };
+  return { violations, costs: costs.map((c) => ({ ...c, text: capital(c.text) })), facts };
 }
 
 function outcomeFact(d: StepDef, st: StepState, n: number): Fact {

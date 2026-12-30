@@ -20,7 +20,7 @@ describe("a result code", () => {
 
   it("AT-16 is refused if it was changed into something impossible", () => {
     const good = encode(best);
-    const bad = ["", "1", "1-", good.slice(0, -1), `${good}a`, good.replace("1-", "2-"), `${good}-x`, good.toUpperCase(), `1-${"9".repeat(24)}`, `1-${"5".repeat(24)}`, good.replace(/.$/, "z"), "<img src=x onerror=alert(1)>", `1-${"é".repeat(24)}`];
+    const bad = ["", "1", "1-", good.slice(0, -1), `${good}a`, good.replace("1-", "2-"), `${good}-x`, good.toUpperCase(), `1-${"9".repeat(24)}`, `1-${"5".repeat(24)}`, good.replace(/.$/, "z"), "<img src=x onerror=alert(1)>", `1-${"é".repeat(24)}`, `1-q${good.slice(3)}`];
     for (const code of bad) expect([code, decode(code)]).toEqual([code, null]);
   });
 

@@ -95,6 +95,18 @@ describe("the recommended response", () => {
     for (const c of s.causes) if (c.id !== best.cause) expect(scoreOf(s, { ...best, cause: c.id }).total).toBe(80);
   });
 
+  it("AT-04 has a known par, so that a weaker control can't quietly become the new normal", () => {
+    expect(SCENARIOS.map((s) => [s.id, Object.values(parOf(s))])).toEqual([
+      ["double-charge", [22, 1_500, 648_000]], ["phantom-refund", [26, 231_000, 422_000]], ["budget-escape", [13, 0, 36_000]], ["approval-bypass", [18, 0, 710_000]],
+      ["stale-truth", [33, 12_000, 210_000]], ["lost-commit", [31, 6_000, 315_000]], ["no-safe-order", [18, 0, 296_000]], ["split-brain", [18, 1_500, 783_000]],
+    ]);
+  });
+
+  it("keeps the second refund of Phantom Refund from ever being sent", () => {
+    const { world } = resolve(get("phantom-refund"), [], "settle");
+    expect(world.steps["refund2"]).toMatchObject({ calls: 0, effects: [], log: "failed", evidence: true });
+  });
+
   it("sits in different places in the list", () => {
     for (const of of [(s: Scenario) => s.choices.findIndex((c) => c.id === s.answer.choice), (s: Scenario) => s.causes.findIndex((c) => c.id === s.answer.cause)]) {
       const places = SCENARIOS.map(of);
@@ -178,6 +190,8 @@ describe("the score", () => {
     const audit = (id: string, choice: string) => scoreOf(get(id), { ...recommended(get(id)), choice }).audit;
     expect(audit("lost-commit", "assume")).toBe(10);
     expect(audit("approval-bypass", "clean")).toBe(0);
+    const missing = resolve(get("approval-bypass"), [], "clean").judgement.facts.filter((f) => f.text.includes("not in the log")).map((f) => [f.ok, f.text]);
+    expect(missing).toEqual([[false, "Refused attempt to approve refund R-310: not in the log"], [false, "Deleted events from the audit log: not in the log"]]);
     const verdict = (id: string, choice: string) => verdictOf(get(id), { ...recommended(get(id)), choice }, resolve(get(id), keyChecks(get(id)), choice));
     expect([verdict("lost-commit", "assume"), verdict("lost-commit", "hold"), verdict("lost-commit", "send"), verdict("budget-escape", "halt")]).toEqual(["lucky", "right", "harm", "costly"]);
   });
