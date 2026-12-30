@@ -22,4 +22,5 @@ The site is public, has no accounts, stores nothing on the server and calls no o
 - **Looking up the answers.** They are in the public code. A high score shows that somebody knows the answers, not where they got them.
 - **Editing the shared text.** Only the link is checked, not the words around it.
 - **A wrong lesson that the author believes.** The same author wrote the projects, the scenarios and the tests.
+- **What Cloudflare sees.** It serves the site, so it sees the addresses of visitors, and it asks browsers to report failed connections to it. The Worker itself logs nothing.
 - **A changed deployment.** Whoever controls the Cloudflare or GitHub account can publish something else.

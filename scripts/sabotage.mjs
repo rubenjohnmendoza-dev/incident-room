@@ -94,6 +94,7 @@ const CHANGES = [
   ["worker: the page may call other sites", W, "\"connect-src 'none'\"", "\"connect-src *\""],
   ["worker: framing allowed", W, "\"frame-ancestors 'none'\",", ""],
   ["worker: other methods pass", W, "request.method !== \"GET\" && request.method !== \"HEAD\"", "false"],
+  ["worker: plain HTTP is served", W, "url.protocol === \"http:\" && ", "false && "],
   ["worker: missing files get the app", W, "if (isFile &&", "if (false && isFile &&"],
   ["worker: headers missing on errors", W, "return secure(new Response(\"Not found.\\n\", { status: 404 }))", "return new Response(\"Not found.\\n\", { status: 404 })"],
 ];

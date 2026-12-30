@@ -25,10 +25,15 @@ function secure(response: Response): Response {
 /** Serves the static files. There is no API, no storage and nothing to change. */
 export default {
   async fetch(request, env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.protocol === "http:" && url.hostname !== "localhost") {
+      url.protocol = "https:";
+      return secure(new Response(null, { status: 308, headers: { Location: url.href } }));
+    }
     if (request.method !== "GET" && request.method !== "HEAD") return secure(new Response("Only reading is possible here.\n", { status: 405, headers: { Allow: "GET, HEAD" } }));
     const response = await env.ASSETS.fetch(request);
     // Unknown addresses get the app, which has its own pages. A missing file is still missing.
-    const isFile = /\.[a-z0-9]+$/i.test(new URL(request.url).pathname);
+    const isFile = /\.[a-z0-9]+$/i.test(url.pathname);
     if (isFile && response.ok && response.headers.get("Content-Type")?.startsWith("text/html")) return secure(new Response("Not found.\n", { status: 404 }));
     return secure(response);
   },

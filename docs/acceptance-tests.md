@@ -29,6 +29,6 @@ Written before the code. Each number appears in the name of at least one automat
 | AT-23 | The page sets no cookie and asks no other site for anything |
 | AT-24 | Hidden events stay hidden until the decision, and every page says that it is fiction |
 | AT-25 | Markup in an address or in saved progress is never run |
-| AT-26 | Every answer has the security headers |
+| AT-26 | Every answer has the security headers, and plain HTTP is sent to HTTPS |
 | AT-27 | The Worker only reads: other methods are refused, and a missing file is a 404 |
 | AT-28 | Numbers and links in the documents are right |

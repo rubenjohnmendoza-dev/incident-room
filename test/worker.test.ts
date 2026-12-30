@@ -16,6 +16,13 @@ describe("the Worker", () => {
     expect(HEADERS).toMatchObject({ "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY" });
   });
 
+  it("AT-26 sends plain HTTP to HTTPS, except on this computer", async () => {
+    const plain = (address: string): Promise<Response> => (worker.fetch as unknown as (r: Request, e: typeof env) => Promise<Response>)(new Request(address), env);
+    const response = await plain("http://room.example/result/x");
+    expect([response.status, response.headers.get("Location")]).toEqual([308, "https://room.example/result/x"]);
+    expect((await plain("http://localhost:8792/")).status).toBe(200);
+  });
+
   it("AT-27 only reads, and says when a file is missing", async () => {
     expect((await ask("/")).status).toBe(200);
     expect((await ask("/", "HEAD")).status).toBe(200);
