@@ -4,10 +4,12 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const base = process.argv[2] ?? "https://incident-room.rubenmendoza.workers.dev";
 const get = (path, init) => fetch(base + path, { ...init, signal: AbortSignal.timeout(20_000) });
 const results = [];
+let started = 0;
 const check = async (name, run) => {
+  const place = started++;
   let passed = false, note = "";
   try { passed = (await run()) === true; } catch (error) { note = error.message; }
-  results.push({ name, passed, ...(note ? { note } : {}) });
+  results[place] = { name, passed, ...(note ? { note } : {}) };
 };
 const same = async (path) => Buffer.from(await (await get(path)).arrayBuffer()).equals(readFileSync(`public${path}`));
 

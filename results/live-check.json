@@ -3,31 +3,7 @@
   "date": "2026-12-30",
   "results": [
     {
-      "name": "HTTP is sent to HTTPS, or refused",
-      "passed": true
-    },
-    {
-      "name": "DELETE is refused",
-      "passed": true
-    },
-    {
-      "name": "POST is refused",
-      "passed": true
-    },
-    {
-      "name": "the policy forbids inline scripts and connections",
-      "passed": true
-    },
-    {
-      "name": "no cookie is set",
-      "passed": true
-    },
-    {
-      "name": "a missing file and a refusal have the policy too",
-      "passed": true
-    },
-    {
-      "name": "the style sheet is the one from here",
+      "name": "the briefing answers 200",
       "passed": true
     },
     {
@@ -35,15 +11,39 @@
       "passed": true
     },
     {
-      "name": "the briefing answers 200",
-      "passed": true
-    },
-    {
       "name": "the script is the one that was built here",
       "passed": true
     },
     {
+      "name": "the style sheet is the one from here",
+      "passed": true
+    },
+    {
       "name": "a missing file is a 404",
+      "passed": true
+    },
+    {
+      "name": "POST is refused",
+      "passed": true
+    },
+    {
+      "name": "DELETE is refused",
+      "passed": true
+    },
+    {
+      "name": "the policy forbids inline scripts and connections",
+      "passed": true
+    },
+    {
+      "name": "a missing file and a refusal have the policy too",
+      "passed": true
+    },
+    {
+      "name": "no cookie is set",
+      "passed": true
+    },
+    {
+      "name": "HTTP is sent to HTTPS, or refused",
       "passed": true
     }
   ]
