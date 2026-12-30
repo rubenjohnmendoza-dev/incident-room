@@ -54,10 +54,11 @@ The names come from the [formal model](https://github.com/rubenjohnmendoza-dev/e
 |---|---|---|
 | Harm avoided | 40 | Share of the worst harm that any play of this incident can reach |
 | Diagnosis | 20 | The right root cause, or nothing |
-| Audit | 15 | Share of facts in the log that are recorded, true and backed by evidence |
-| Time | 15 | One point less for every 2 minutes over par |
+| Audit | 20 | Minus 10 for each entry in the log that is missing, false or without evidence |
+| Time | 10 | One point less for every 3 minutes over par |
 | Cost | 10 | One point less for every $50 over par |
 
+- **Changed after the first run of the engine:** audit was 15 points and counted the share of good entries. Deleting audit events still earned 90 of 100. Now each bad entry costs points.
 - **Par** is what the recommended checks and the recommended response take. Useful checks are therefore free.
 - **Speed and thrift count only as far as harm was avoided.** Both are multiplied by the share of harm avoided. A fast disaster earns nothing for being fast.
 

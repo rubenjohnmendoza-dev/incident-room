@@ -1,0 +1,31 @@
+{
+  "name": "incident-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A playable incident simulator for AI agent reliability. Every outcome is computed, and every scenario cites its source",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "npm run build && tsc --noEmit && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "dev": "npm run build && wrangler dev --port 8792",
+    "deploy": "npm run build && wrangler deploy",
+    "sources": "node scripts/sources.mjs",
+    "live-check": "node scripts/live-check.mjs",
+    "sabotage": "node scripts/sabotage.mjs",
+    "scan": "node scripts/scan.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/workers-types": "5.20261223.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

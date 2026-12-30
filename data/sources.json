@@ -1,0 +1,182 @@
+{
+  "projects": {
+    "exogenous": {
+      "name": "Exogenous-Safe MCP",
+      "repo": "rubenjohnmendoza-dev/exogenous-mcp",
+      "commit": "eecd01421cf8da96179ad9a1bda06a12a62ac8d8"
+    },
+    "chronicle": {
+      "name": "Chronicle v2",
+      "repo": "rubenjohnmendoza-dev/chronicle",
+      "commit": "2b7911cedbecadda3308f333ef17be2b22b6d000"
+    },
+    "gatekeeper": {
+      "name": "Gatekeeper MCP",
+      "repo": "rubenjohnmendoza-dev/gatekeeper-mcp",
+      "commit": "3aa83af3025347e5b647730b142253a5f5a31027"
+    }
+  },
+  "sources": {
+    "probe-keys": {
+      "project": "exogenous",
+      "path": "docs/probe-results.md",
+      "title": "Probe of 23 official write tools",
+      "quote": "| accept an idempotency key | 0 of 23 |",
+      "line": 25
+    },
+    "ce-03": {
+      "project": "exogenous",
+      "path": "docs/counterexamples/03-server-forgets-keys.md",
+      "title": "Counterexample 03",
+      "quote": "**Broken rule:** The server doesn't recognise a repeated key.",
+      "line": 3
+    },
+    "ce-06": {
+      "project": "exogenous",
+      "path": "docs/counterexamples/06-ship-before-charge.md",
+      "title": "Counterexample 06",
+      "quote": "**Broken rule:** The visible step comes before a step that can still fail.",
+      "line": 3
+    },
+    "ce-07": {
+      "project": "exogenous",
+      "path": "docs/counterexamples/07-budget-returned-on-death.md",
+      "title": "Counterexample 07",
+      "quote": "| 12 | `Send(c3,\"reserve\",o1)` | `spent`: 4 → **5**",
+      "line": 32
+    },
+    "ce-08": {
+      "project": "exogenous",
+      "path": "docs/counterexamples/08-trust-stale-lookup.md",
+      "title": "Counterexample 08",
+      "quote": "**Broken rule:** \"Nothing found\" is taken as proof that nothing happened.",
+      "line": 3
+    },
+    "ce-13": {
+      "project": "exogenous",
+      "path": "docs/formal-model.md",
+      "title": "Counterexample 13, in the formal model",
+      "quote": "Like 06, but the counterparty can only react while the shipment still stands",
+      "line": 117
+    },
+    "rule-visible-last": {
+      "project": "exogenous",
+      "path": "docs/formal-model.md",
+      "title": "Rule 5 of the formal model",
+      "quote": "5. **The visible step comes last,** after everything that can still fail",
+      "line": 49
+    },
+    "rule-budget": {
+      "project": "exogenous",
+      "path": "docs/formal-model.md",
+      "title": "Notes on counterexample 07",
+      "quote": "giving a dead child's budget back looks fair, but nobody knows how much it had already used.",
+      "line": 124
+    },
+    "orders": {
+      "project": "exogenous",
+      "path": "docs/formal-model.md",
+      "title": "All six step orders",
+      "quote": "**If the customer can also see and react to the charge, no order of these three steps is safe.**",
+      "line": 141
+    },
+    "limit-one-orchestrator": {
+      "project": "exogenous",
+      "path": "docs/formal-model.md",
+      "title": "Limits of the formal model",
+      "quote": "- **One orchestrator.** It can crash and return, but two running at the same time (split brain) isn't modelled.",
+      "line": 163
+    },
+    "limit-two-mediators": {
+      "project": "exogenous",
+      "path": "README.md",
+      "title": "Honest limits of the project",
+      "quote": "Two mediators at once were never checked.",
+      "line": 64
+    },
+    "h19": {
+      "project": "exogenous",
+      "path": "docs/phase-c-results.md",
+      "title": "Held-out scenario h19",
+      "quote": "- `h19`: the lookup was out of date for longer than the assumed 400 ms. The mediator believed it and booked twice.",
+      "line": 76
+    },
+    "op-lookup": {
+      "project": "exogenous",
+      "path": "docs/phase-c-results.md",
+      "title": "Repair operator lookup-before-retry",
+      "quote": "| `lookup-before-retry` | Look whether the effect is there before sending again |",
+      "line": 92
+    },
+    "op-ask": {
+      "project": "exogenous",
+      "path": "docs/phase-c-results.md",
+      "title": "Repair operator ask-if-unclear",
+      "quote": "| `ask-if-unclear` | Never retry. A person checks if the answer is missing |",
+      "line": 101
+    },
+    "op-one": {
+      "project": "exogenous",
+      "path": "docs/phase-c-results.md",
+      "title": "Repair operator one-at-a-time",
+      "quote": "| `one-at-a-time` | Send calls to this tool one at a time, through one server process |",
+      "line": 95
+    },
+    "census-keys": {
+      "project": "chronicle",
+      "path": "README.md",
+      "title": "Census of open-source write tools",
+      "quote": "- **Only 14 of 680 write tools (2.1%) in the random sample accept an idempotency key.**",
+      "line": 15
+    },
+    "neither": {
+      "project": "chronicle",
+      "path": "README.md",
+      "title": "Benchmark with neither key nor lookup",
+      "quote": "- **With no key and no lookup, it also caused 0, but 89% of those trials ended with a person having to check.**",
+      "line": 19
+    },
+    "outcome-unknown": {
+      "project": "chronicle",
+      "path": "docs/handover-guide.md",
+      "title": "Handover guide, statuses",
+      "quote": "| `outcome_unknown` | It may or may not have happened | **Check it.** See below |",
+      "line": 16
+    },
+    "replan": {
+      "project": "chronicle",
+      "path": "README.md",
+      "title": "Fault agent_replan",
+      "quote": "| `agent_replan` | The agent gives up and asks again in other words, with a new call ID |",
+      "line": 123
+    },
+    "gate-token": {
+      "project": "gatekeeper",
+      "path": "docs/adr/0002-human-confirmation-gate.md",
+      "title": "Decision record 0002",
+      "quote": "`decide_approval` needs a confirmation token, and only a web page can issue one.",
+      "line": 12
+    },
+    "gate-injection": {
+      "project": "gatekeeper",
+      "path": "docs/threat-model.md",
+      "title": "Threat 19, prompt injection",
+      "quote": "| 19 | Prompt injection: text in an exception tells the model to approve |",
+      "line": 29
+    },
+    "gate-self": {
+      "project": "gatekeeper",
+      "path": "src/domain/types.ts",
+      "title": "Refusal self_approval_forbidden",
+      "quote": "self_approval_forbidden: \"You proposed this action, so someone else must decide it.\"",
+      "line": 149
+    },
+    "gate-limit": {
+      "project": "gatekeeper",
+      "path": "docs/threat-model.md",
+      "title": "What the gate doesn't stop",
+      "quote": "- **A person who approves without reading.** The page shows the facts. It can't make anyone check them.",
+      "line": 50
+    }
+  }
+}
