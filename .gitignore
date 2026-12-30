@@ -1,0 +1,12 @@
+node_modules/
+dist/
+public/app.js
+.wrangler/
+.dev.vars*
+.env*
+*.pem
+*.key
+*.log
+test-results/
+playwright-report/
+.playwright-mcp/
